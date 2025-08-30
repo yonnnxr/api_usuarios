@@ -1,0 +1,38 @@
+### Teste de Registro
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Usuário Teste",
+  "email": "teste@email.com",
+  "password": "senha123"
+}
+
+### Teste de Login
+POST 
+Content-Type: application/json
+
+{
+  "email": "teste@email.com",
+  "password": "senha123"
+}
+
+### Teste de Login com usuário inexistente
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "inexistente@email.com",
+  "password": "senha123"
+}
+
+### Teste de rota protegida (sem token)
+GET http://localhost:3000/auth/me
+
+### Teste de rota protegida (com token válido)
+GET http://localhost:3000/auth/me
+Authorization: Bearer SEU_TOKEN_AQUI
+
+### Teste de rota protegida (com token inválido)
+GET http://localhost:3000/auth/me
+Authorization: Bearer token_invalido
